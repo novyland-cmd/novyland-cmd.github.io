@@ -103,15 +103,52 @@
   font-size: .92rem;
 }
 
-/* Formulaire d’infolettre */
-.newsletter-section {
-  max-width: var(--reading-width);
-  margin: 0 auto 1.5rem;
+/* Fenêtre d’inscription à l’infolettre */
+.newsletter-open {
+  justify-self: center;
+  margin-top: .75rem;
+}
+
+.newsletter-dialog {
+  width: min(36rem, calc(100% - 2rem));
+  max-height: calc(100% - 2rem);
+  margin: auto;
   padding: clamp(1.25rem, 3vw, 2rem);
+  color: var(--color-text);
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-large);
   box-shadow: var(--shadow-medium);
+  overscroll-behavior: contain;
+}
+
+.newsletter-dialog::backdrop {
+  background: rgb(26 45 39 / 65%);
+}
+
+.newsletter-dialog .eyebrow {
+  padding-right: 3rem;
+}
+
+.newsletter-close {
+  position: absolute;
+  inset: .5rem .5rem auto auto;
+  width: 2.75rem;
+  height: 2.75rem;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-surface-soft);
+  color: var(--color-primary);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.newsletter-close:hover {
+  background: var(--color-border);
 }
 
 .newsletter-introduction,
@@ -145,7 +182,7 @@
   color: var(--color-text);
 }
 
-.newsletter-form input:focus-visible {
+.newsletter-dialog input:focus-visible {
   outline: 3px solid var(--color-primary);
   outline-offset: 3px;
 }
@@ -176,6 +213,12 @@
   margin: 0;
   color: var(--color-text-muted);
   font-size: .8rem;
+}
+
+.newsletter-preference {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
 }
 
 /* Liens externes de NovyLand Games */
