@@ -1,0 +1,73 @@
+.print-play {
+  display: grid;
+  align-content: start;
+  gap: clamp(1.5rem, 4vw, 3rem);
+}
+
+.print-play-hero {
+  width: 100%;
+  max-width: none;
+  padding: clamp(2rem, 6vw, 4.5rem) 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: radial-gradient(ellipse at top, #fcf1d7, transparent 70%), #eaf2ed;
+}
+
+.print-play-hero p {
+  color: var(--color-primary-dark);
+}
+
+.print-play-catalogue .catalogue-status:not(:empty) {
+  margin: 0;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-medium);
+  background: var(--color-surface);
+}
+
+.print-play-catalogue .catalogue-card-description {
+  font-style: normal;
+  white-space: pre-line;
+}
+
+.print-play-price {
+  margin: .35rem 0 0;
+  color: var(--color-primary-dark);
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.print-play-catalogue .catalogue-card-link {
+  margin-top: 0;
+}
+
+.print-play-guide {
+  padding: clamp(1rem, 3vw, 2rem);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-large);
+  background: var(--color-surface);
+}
+
+.print-play-steps {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 1rem 2rem;
+  margin: 0;
+  padding-inline-start: 1.5rem;
+}
+
+.print-play-steps li {
+  padding-inline-start: .25rem;
+  color: var(--color-text-muted);
+}
+
+.print-play-steps li::marker,
+.print-play-steps strong {
+  color: var(--color-primary-dark);
+  font-weight: 700;
+}
+
+.print-play-steps strong {
+  display: block;
+  margin-bottom: .2rem;
+}

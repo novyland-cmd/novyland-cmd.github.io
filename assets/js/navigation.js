@@ -9,6 +9,7 @@ const NAVIGATION_SECTIONS = [
          { id: "novyland-home", label: "Accueil NovyLand", path: "index.html" },
          { id: "novytools-home", label: "Accueil NovyTools", path: "novytools/index.html", contexts: ["novytools"] },
          { id: "games", label: "Jeux", path: "jeux/index.html" },
+         { id: "print-and-play", label: "Print & Play", path: "print-and-play/" },
          { id: "novytools", label: "NovyTools", path: "novytools/index.html", hideWhenContext: "novytools" }
       ]
    },
