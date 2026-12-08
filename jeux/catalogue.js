@@ -6,6 +6,17 @@ const catalogueGames = document.querySelector('#catalogue-games');
 const catalogueList = document.querySelector('#catalogue-list');
 const catalogueGame = document.querySelector('#catalogue-game');
 const catalogueTitle = document.title;
+const commercialTypes = new Map([
+  ['none', 'Aucun'],
+  ['print_and_play', 'Print & Play'],
+  ['self_published', 'Autoédition'],
+  ['publisher', 'Éditeur']
+]);
+const commercialStatuses = new Map([
+  ['draft', 'En préparation'],
+  ['available', 'Disponible'],
+  ['withdrawn', 'Retiré de la vente']
+]);
 let gamesById = new Map();
 let openGameId = null;
 
@@ -50,6 +61,25 @@ function publicLink(value, label) {
   return link;
 }
 
+function createCommercialDetail(game) {
+  const type = commercialTypes.get(game.commercial_type);
+  if (!type) return null;
+
+  const status = game.commercial_type === 'none'
+    ? 'Sans objet'
+    : commercialStatuses.get(game.commercial_status) || 'Non indiqué';
+  const section = createElement('section', 'catalogue-game-section');
+  const details = createElement('dl', 'catalogue-game-commercial');
+  details.append(
+    createElement('dt', '', 'Type'),
+    createElement('dd', '', type),
+    createElement('dt', '', 'Statut'),
+    createElement('dd', '', status)
+  );
+  section.append(createElement('h2', '', 'Commercialisation'), details);
+  return section;
+}
+
 function createGameDetail(game) {
   const back = createElement('a', 'catalogue-back', 'Retour au catalogue');
   back.href = '#catalogue';
@@ -73,6 +103,9 @@ function createGameDetail(game) {
   const versionInfo = createElement('p', 'catalogue-game-version');
   versionInfo.append(createElement('strong', '', 'Version courante'), document.createTextNode(` · ${version}`));
   content.append(versionInfo);
+
+  const commercial = createCommercialDetail(game);
+  if (commercial) content.append(commercial);
 
   const actions = createElement('div', 'catalogue-game-actions');
   const rules = publicLink(game.rules_url, 'Voir le livret de règles');
